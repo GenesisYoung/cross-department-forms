@@ -1,0 +1,45 @@
+package com.factory.collab.ppw;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+
+/** One ledger row = one customer order line. ERP fields are only written by the sync. */
+@Entity
+@Table(name = "ppw_order")
+@Getter
+@Setter
+@NoArgsConstructor
+public class PpwOrder {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String sourceKey;
+    private String orderNo;
+    private LocalDate orderDate;
+    private String customer;
+    private String customerItem;
+    private String productCode;
+    private String description;
+    private String salesperson;
+    private BigDecimal quantity;
+    private LocalDate dueDate;
+    private BigDecimal producedQty = BigDecimal.ZERO;
+    private boolean hasWorkOrder;
+    private boolean active = true;
+
+    // Manual columns. Null means "use the calculated value".
+    private BigDecimal cycleTime;
+    private BigDecimal conversionFactor;
+    private BigDecimal standardOutput;
+    private BigDecimal estimatedHours;
+    private Instant cycleUpdatedAt;
+    private Instant manualUpdatedAt;
+    private String manualUpdatedBy;
+}

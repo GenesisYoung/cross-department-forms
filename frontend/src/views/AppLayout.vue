@@ -8,6 +8,7 @@
       <el-menu :default-active="activeMenu" router :collapse="collapsed" class="menu">
         <el-menu-item index="/"><el-icon><DataBoard /></el-icon><template #title>{{ tr("Dashboard") }}</template></el-menu-item>
         <el-menu-item index="/sheets"><el-icon><Grid /></el-icon><template #title>{{ tr("Sheets") }}</template></el-menu-item>
+        <el-menu-item index="/ppw"><el-icon><Calendar /></el-icon><template #title>{{ tr("PPW Production Ledger") }}</template></el-menu-item>
         <el-menu-item index="/templates"><el-icon><Files /></el-icon><template #title>{{ tr("Templates") }}</template></el-menu-item>
         <el-menu-item index="/notifications">
           <el-icon><Bell /></el-icon>
@@ -115,7 +116,7 @@ const stop = onConnectionChange((v) => { live.value = v; if (v) notes.refresh() 
 onBeforeUnmount(stop)
 
 const activeMenu = computed(() => (route.path.startsWith('/sheets') ? '/sheets' : route.path))
-const title = computed(() => ({ dashboard: tr("Dashboard"), sheets: tr("Sheets"), sheet: tr("Sheet"), templates: tr("Templates"), notifications: tr("Notifications"), admin: tr("Administration") }[route.name] ?? ''))
+const title = computed(() => ({ dashboard: tr("Dashboard"), sheets: tr("Sheets"), sheet: tr("Sheet"), ppw: tr("PPW Production Ledger"), templates: tr("Templates"), notifications: tr("Notifications"), admin: tr("Administration") }[route.name] ?? ''))
 const initials = computed(() => {
   // first letters of the name, ignoring any "(role)" suffix, e.g. "Peter (PMC Planner)" -> "P"
   const name = (auth.user?.displayName ?? '?').replace(/\(.*?\)/g, '').trim() || '?'
