@@ -142,8 +142,9 @@ Formulas, used where nothing is typed in: conversion factor = cycle time / 13; s
 conversion factor; estimated hours = cycle time × order quantity / 3600 × 1.1. A new order uses the latest cycle time
 entered for the same product.
 
-**Before switching it on**, run `docs/ppw-erp-check.sql`: the link to production orders in
-`backend/src/main/resources/legacy/ppw_open_orders.sql` is not confirmed on real data yet.
+A line counts as finished when the ordered quantity was received from production, or when something was received and
+none of its production orders is still running. The ERP links behind this were confirmed with `docs/ppw-erp-check.sql`
+(December 2026). `docs/ppw-erp-hidden-lines.sql` lists the lines that only the second rule hides.
 
 ### Production build
 

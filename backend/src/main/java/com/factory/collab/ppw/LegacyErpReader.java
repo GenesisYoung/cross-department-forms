@@ -52,7 +52,8 @@ public class LegacyErpReader {
         return new ErpLine(text(rs, "source_key", 32), text(rs, "order_no", 40), date(rs, "order_date"),
                 text(rs, "customer", 200), text(rs, "customer_item", 255), text(rs, "product_code", 60),
                 text(rs, "description", 500), text(rs, "salesperson", 100), number(rs, "quantity"),
-                date(rs, "due_date"), number(rs, "produced_qty"), rs.getInt("work_orders") > 0);
+                date(rs, "due_date"), number(rs, "produced_qty"), rs.getInt("work_orders") > 0,
+                rs.getInt("open_work_orders"));
     }
 
     private static String text(ResultSet rs, String column, int max) throws SQLException {

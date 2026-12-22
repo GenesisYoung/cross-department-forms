@@ -33,10 +33,16 @@ public final class PpwDtos {
     /** One line as read from the old ERP. */
     public record ErpLine(String sourceKey, String orderNo, LocalDate orderDate, String customer, String customerItem,
                           String productCode, String description, String salesperson, BigDecimal quantity,
-                          LocalDate dueDate, BigDecimal producedQty, boolean hasWorkOrder) {
-        /** Only production counts; packaging is not tracked. */
+                          LocalDate dueDate, BigDecimal producedQty, boolean hasWorkOrder,
+                          int openWorkOrders) {
+        /**
+         * Only production counts; packaging is not tracked. Finished means the ordered quantity was produced, or
+         * something was produced and no production order is still running: a production order may be smaller than the
+         * order line, or be closed early. If all were closed with nothing produced, the line stays unfinished.
+         */
         public boolean productionFinished() {
-            return producedQty.compareTo(quantity) >= 0;
+            return producedQty.compareTo(quantity) >= 0
+                    || (hasWorkOrder && openWorkOrders == 0 && producedQty.signum() > 0);
         }
     }
 }

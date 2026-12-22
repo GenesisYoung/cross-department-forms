@@ -45,7 +45,7 @@ class PpwTest {
 
     private static ErpLine line(String key, String product, String qty, String produced) {
         return new ErpLine(key, "A-1001", LocalDate.of(2026, 11, 6), "Customer A", null, product, "Lamp", "Sales A",
-                new BigDecimal(qty), LocalDate.of(2026, 12, 21), new BigDecimal(produced), true);
+                new BigDecimal(qty), LocalDate.of(2026, 12, 21), new BigDecimal(produced), true, 1);
     }
     private static AuthUser user(String department, Role role) {
         return new AuthUser(1L, "u", "Paula", 1L, department, department, role);
@@ -95,6 +95,18 @@ class PpwTest {
         assertTrue(other.cycleInherited(), "a new order starts with the product's latest cycle time");
         same("18", other.cycleTime());
         assertTrue(other.manual().isEmpty());
+    }
+
+    @Test void productionOrdersDecideWhatIsFinished() {
+        assertFalse(line("1300", "600", true, 1), "still running");
+        assertTrue(line("1300", "1230", true, 0), "the production order was smaller than the order line");
+        assertTrue(line("100", "100", true, 1), "the ordered quantity is there");
+        assertFalse(line("100", "0", true, 0), "closed with nothing produced");
+        assertFalse(line("100", "0", false, 0), "no production order yet");
+    }
+    private static boolean line(String qty, String produced, boolean hasWorkOrder, int open) {
+        return new ErpLine("k", "A-1001", null, null, null, "P1", null, null, new BigDecimal(qty), null,
+                new BigDecimal(produced), hasWorkOrder, open).productionFinished();
     }
 
     @Test void aFailedOrEmptyReadKeepsTheLedger() {
