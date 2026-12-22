@@ -124,6 +124,28 @@ rebuild/recreate the backend after changes. The frontend create-sheet/template i
 backend template validation still have separate fixed row/column caps; changing `collab.sheet`
 does not update those controls.
 
+### PPW production ledger (old ERP sync)
+
+The **PPW Production Ledger** page (`/ppw`) lists customer order lines whose production is not finished. It reads the
+old ERP (SQL Server) and never writes to it. Everyone who is signed in can view it; PMC and admins can edit cycle time,
+conversion factor, standard output and estimated hours. The sync is off until these variables are set:
+
+| Variable | Default | |
+|---|---|---|
+| `LEGACY_ERP_ENABLED` | `false` | `true` switches the sync on |
+| `LEGACY_ERP_URL` | *(empty)* | e.g. `jdbc:sqlserver://HOST:1433;databaseName=DB;encrypt=false` |
+| `LEGACY_ERP_USER` / `LEGACY_ERP_PASSWORD` | *(empty)* | Use a SELECT-only login. Keep the password out of Git |
+| `LEGACY_ERP_SINCE_DAYS` | `365` | Older orders are ignored |
+| `LEGACY_ERP_SYNC_INTERVAL` | `PT10M` | Time between syncs |
+
+Formulas, used where nothing is typed in: conversion factor = cycle time / 13; standard output = order quantity ×
+conversion factor; estimated hours = cycle time × order quantity / 3600 × 1.1. A new order uses the latest cycle time
+entered for the same product.
+
+A line counts as finished when the ordered quantity was received from production, or when something was received and
+none of its production orders is still running. The ERP links behind this were confirmed with `docs/ppw-erp-check.sql`
+(December 2026). `docs/ppw-erp-hidden-lines.sql` lists the lines that only the second rule hides.
+
 ### Production build
 
 ```bash

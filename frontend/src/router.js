@@ -10,6 +10,7 @@ const routes = [
       { path: '', name: 'dashboard', component: () => import('./views/DashboardView.vue') },
       { path: 'sheets', name: 'sheets', component: () => import('./views/SheetsView.vue') },
       { path: 'sheets/:id', name: 'sheet', component: () => import('./views/SheetEditor.vue'), props: true },
+      { path: 'ppw', name: 'ppw', component: () => import('./views/PpwView.vue') },
       { path: 'templates', name: 'templates', component: () => import('./views/TemplatesView.vue') },
       { path: 'notifications', name: 'notifications', component: () => import('./views/NotificationsView.vue') },
       { path: 'admin', name: 'admin', component: () => import('./views/AdminView.vue'), meta: { admin: true } }

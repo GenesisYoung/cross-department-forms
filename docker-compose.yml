@@ -12,6 +12,11 @@ services:
       DB_PASSWORD: collab
       RABBIT_HOST: rabbitmq
       EXCEL_MAX_FILE_COUNT: ${EXCEL_MAX_FILE_COUNT:-10000}
+      # Old ERP, read-only, for the PPW ledger. Set these in an untracked .env file.
+      LEGACY_ERP_ENABLED: ${LEGACY_ERP_ENABLED:-false}
+      LEGACY_ERP_URL: ${LEGACY_ERP_URL:-}
+      LEGACY_ERP_USER: ${LEGACY_ERP_USER:-}
+      LEGACY_ERP_PASSWORD: ${LEGACY_ERP_PASSWORD:-}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5174,http://127.0.0.1:5174}
     depends_on:
       mysql:
