@@ -137,6 +137,22 @@ class PpwTest {
         assertNull(service.ledger(user("PMC", Role.MEMBER)).rows().get(0).standardOutput());
     }
 
+    @Test void planningColumnsAreEditableAndSurviveASync() {
+        when(reader.openOrderLines()).thenReturn(List.of(line("a", "P1", "100", "0")));
+        sync.sync();
+        AuthUser pmc = user("PMC", Role.MEMBER);
+        for (TextField field : TextField.values()) service.editText(pmc, 1L, new TextEditRequest(field, " " + field + " "));
+        sync.sync();
+        Row row = service.ledger(pmc).rows().get(0);
+        for (TextField field : TextField.values()) assertEquals(field.name(), row.texts().get(field));
+        service.editText(pmc, 1L, new TextEditRequest(TextField.notes, "  "));
+        assertFalse(service.ledger(pmc).rows().get(0).texts().containsKey(TextField.notes));
+        assertEquals("error.ppwText", assertThrows(ApiException.class, () -> service.editText(pmc, 1L,
+                new TextEditRequest(TextField.notes, "x".repeat(256)))).getCode());
+        assertEquals("error.ppwEdit", assertThrows(ApiException.class, () -> service.editText(user("PURCHASE", Role.MANAGER), 1L,
+                new TextEditRequest(TextField.notes, "x"))).getCode());
+    }
+
     @Test void theErpQueryOnlyReads() throws Exception {
         String sql = new org.springframework.core.io.ClassPathResource("legacy/ppw_open_orders.sql")
                 .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);

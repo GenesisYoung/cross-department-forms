@@ -14,12 +14,13 @@ import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.*;
 
-/** Everyone signed in may read the ledger; PMC and admins may fill in the four manual columns. */
+/** Everyone signed in may read the ledger; PMC and admins may fill in the columns the ERP does not have. */
 @Service
 @RequiredArgsConstructor
 public class PpwService {
     private static final String EDIT_DEPARTMENT = "PMC";
     private static final BigDecimal MAX = new BigDecimal("1000000000");
+    private static final int MAX_TEXT = 255;
 
     private final PpwOrderRepository orders;
     private final PpwSyncStateRepository states;
@@ -47,7 +48,7 @@ public class PpwService {
         BigDecimal value = request.value();
         if (value != null && (value.signum() < 0 || value.compareTo(MAX) > 0)) throw ApiException.badRequest("error.ppwValue");
         if (value != null) value = value.setScale(4, RoundingMode.HALF_UP);
-        PpwOrder o = orders.findById(id).filter(PpwOrder::isActive).orElseThrow(() -> ApiException.notFound("PpwOrder"));
+        PpwOrder o = activeOrder(id);
         Instant now = Instant.now();
         switch (request.field()) {
             case cycleTime -> { o.setCycleTime(value); o.setCycleUpdatedAt(value == null ? null : now); }
@@ -57,6 +58,21 @@ public class PpwService {
         }
         o.setManualUpdatedAt(now);
         o.setManualUpdatedBy(user.displayName());
+    }
+
+    @Transactional
+    public void editText(AuthUser user, Long id, TextEditRequest request) {
+        requireEdit(user);
+        String value = request.value() == null || request.value().isBlank() ? null : request.value().trim();
+        if (value != null && value.length() > MAX_TEXT) throw ApiException.badRequest("error.ppwText", MAX_TEXT);
+        PpwOrder o = activeOrder(id);
+        request.field().set.accept(o, value);
+        o.setManualUpdatedAt(Instant.now());
+        o.setManualUpdatedBy(user.displayName());
+    }
+
+    private PpwOrder activeOrder(Long id) {
+        return orders.findById(id).filter(PpwOrder::isActive).orElseThrow(() -> ApiException.notFound("PpwOrder"));
     }
 
     public void requireSync(AuthUser user) {
@@ -82,9 +98,14 @@ public class PpwService {
         if (o.getConversionFactor() != null) manual.add(ManualField.conversionFactor);
         if (o.getStandardOutput() != null) manual.add(ManualField.standardOutput);
         if (o.getEstimatedHours() != null) manual.add(ManualField.estimatedHours);
+        Map<TextField, String> texts = new EnumMap<>(TextField.class);
+        for (TextField field : TextField.values()) {
+            String text = field.get.apply(o);
+            if (text != null) texts.put(field, text);
+        }
         return new Row(o.getId(), o.getOrderNo(), o.getOrderDate(), o.getCustomer(), o.getCustomerItem(),
                 o.getProductCode(), o.getDescription(), o.getSalesperson(), o.getQuantity(), o.getDueDate(),
                 o.getProducedQty(), o.isHasWorkOrder(), cycle, v.conversionFactor(), v.standardOutput(),
-                v.estimatedHours(), manual, inherited, o.getManualUpdatedBy(), o.getManualUpdatedAt());
+                v.estimatedHours(), manual, inherited, texts, o.getManualUpdatedBy(), o.getManualUpdatedAt());
     }
 }

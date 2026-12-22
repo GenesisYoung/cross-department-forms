@@ -128,7 +128,9 @@ does not update those controls.
 
 The **PPW Production Ledger** page (`/ppw`) lists customer order lines whose production is not finished. It reads the
 old ERP (SQL Server) and never writes to it. Everyone who is signed in can view it; PMC and admins can edit cycle time,
-conversion factor, standard output and estimated hours. The sync is off until these variables are set:
+conversion factor, standard output, estimated hours and the planning columns of the PMC workbook that the ERP does not
+have (line group, pre-plan, kitting dates, remarks, documentation, reminders and so on). Every column has a filter.
+The sync is off until these variables are set:
 
 | Variable | Default | |
 |---|---|---|
