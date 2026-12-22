@@ -88,6 +88,12 @@ public class PpwService {
         return user.role() == Role.ADMIN || EDIT_DEPARTMENT.equals(user.departmentCode());
     }
 
+    /** The business plan week is the end of the order number: 26262-1-W46 gives W46. Typing a value replaces it. */
+    static String salesPlan(String orderNo) {
+        int hyphen = orderNo.lastIndexOf('-');
+        return hyphen < 0 || hyphen == orderNo.length() - 1 ? null : orderNo.substring(hyphen + 1).trim();
+    }
+
     private static Row row(PpwOrder o, BigDecimal productCycle) {
         boolean inherited = o.getCycleTime() == null && productCycle != null;
         BigDecimal cycle = inherited ? productCycle : o.getCycleTime();
@@ -103,6 +109,7 @@ public class PpwService {
             String text = field.get.apply(o);
             if (text != null) texts.put(field, text);
         }
+        texts.computeIfAbsent(TextField.salesPlan, f -> salesPlan(o.getOrderNo()));
         return new Row(o.getId(), o.getOrderNo(), o.getOrderDate(), o.getCustomer(), o.getCustomerItem(),
                 o.getProductCode(), o.getDescription(), o.getSalesperson(), o.getQuantity(), o.getDueDate(),
                 o.getProducedQty(), o.isHasWorkOrder(), cycle, v.conversionFactor(), v.standardOutput(),

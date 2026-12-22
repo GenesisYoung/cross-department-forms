@@ -377,9 +377,9 @@
   "Required kitting date": "要求齐套日",
   "Promised kitting date": "承诺齐套日",
   "Remarks": "备注",
-  "Material follow-up 1": "物料跟进 1",
-  "Material follow-up 2": "物料跟进 2",
-  "Material follow-up 3": "物料跟进 3",
+  "Die-cast blanks + powder coating": "压铸毛坯+喷塑",
+  "Hardware & packaging, etc.": "五金包装等",
+  "Electronics + injection molding, etc.": "电子料+注塑等",
   "New product / test history": "新品/测试履历",
   "Drawings": "图纸",
   "Packaging docs (ERP order)": "包装资料（ERP下单）",
@@ -396,5 +396,6 @@
   "{0} more values. Type to narrow the list.": "还有 {0} 个值，输入文字可缩小范围。",
   "Select all found": "全选查找结果",
   "No orders match the filters": "没有符合筛选条件的订单",
-  "Clear column filters ({0})": "清除列筛选（{0}）"
+  "Clear column filters ({0})": "清除列筛选（{0}）",
+  "Taken from the order number. Type a value to replace it, or clear it to go back.": "取自订单号。可输入其他值替换，清空即可恢复。"
 }

@@ -153,6 +153,23 @@ class PpwTest {
                 new TextEditRequest(TextField.notes, "x"))).getCode());
     }
 
+    @Test void salesPlanComesFromTheOrderNumberUnlessTyped() {
+        assertEquals("W52", PpwService.salesPlan("26345-W52"));
+        assertEquals("W46", PpwService.salesPlan("26262-1-W46"));
+        assertNull(PpwService.salesPlan("26345"));
+        assertNull(PpwService.salesPlan("26345-"));
+
+        when(reader.openOrderLines()).thenReturn(List.of(line("a", "P1", "100", "0")));
+        sync.sync();
+        AuthUser pmc = user("PMC", Role.MEMBER);
+        assertEquals("1001", service.ledger(pmc).rows().get(0).texts().get(TextField.salesPlan));
+        assertFalse(service.ledger(pmc).rows().get(0).texts().containsKey(TextField.prePlan));
+        service.editText(pmc, 1L, new TextEditRequest(TextField.salesPlan, "W50"));
+        assertEquals("W50", service.ledger(pmc).rows().get(0).texts().get(TextField.salesPlan));
+        service.editText(pmc, 1L, new TextEditRequest(TextField.salesPlan, ""));
+        assertEquals("1001", service.ledger(pmc).rows().get(0).texts().get(TextField.salesPlan));
+    }
+
     @Test void theErpQueryOnlyReads() throws Exception {
         String sql = new org.springframework.core.io.ClassPathResource("legacy/ppw_open_orders.sql")
                 .getContentAsString(java.nio.charset.StandardCharsets.UTF_8);

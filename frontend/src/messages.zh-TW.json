@@ -377,9 +377,9 @@
   "Required kitting date": "要求齊套日",
   "Promised kitting date": "承諾齊套日",
   "Remarks": "備註",
-  "Material follow-up 1": "物料跟進 1",
-  "Material follow-up 2": "物料跟進 2",
-  "Material follow-up 3": "物料跟進 3",
+  "Die-cast blanks + powder coating": "壓鑄毛坯+噴塑",
+  "Hardware & packaging, etc.": "五金包裝等",
+  "Electronics + injection molding, etc.": "電子料+注塑等",
   "New product / test history": "新品/測試履歷",
   "Drawings": "圖紙",
   "Packaging docs (ERP order)": "包裝資料（ERP下單）",
@@ -396,5 +396,6 @@
   "{0} more values. Type to narrow the list.": "還有 {0} 個值，輸入文字可縮小範圍。",
   "Select all found": "全選尋找結果",
   "No orders match the filters": "沒有符合篩選條件的訂單",
-  "Clear column filters ({0})": "清除欄篩選（{0}）"
+  "Clear column filters ({0})": "清除欄篩選（{0}）",
+  "Taken from the order number. Type a value to replace it, or clear it to go back.": "取自訂單號。可輸入其他值取代，清空即可恢復。"
 }

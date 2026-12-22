@@ -125,6 +125,7 @@ async function commit() {
   try { ledger.value = await api.patch(`/ppw/${cell.id}${edit === 'text' ? '/text' : ''}`, { field, value }) } catch { /* reported by api.js */ }
 }
 function hint(row, { field, edit }) {
+  if (field === 'salesPlan') return tr('Taken from the order number. Type a value to replace it, or clear it to go back.')
   if (edit === 'text') return row[field] ?? ''
   if (row.manual.includes(field)) return row.updatedBy ? tr('Typed in. Last change to this row: {0}, {1}', [row.updatedBy, formatTime(row.updatedAt)]) : ''
   if (field === 'cycleTime') return row.cycleInherited ? tr('Latest cycle time entered for this product') : ''

@@ -53,7 +53,7 @@ public final class PpwDtos {
 
     /**
      * @param manual         columns holding a value typed for this row; the others are calculated
-     * @param texts          the planning columns that are filled in
+     * @param texts          the planning columns that are filled in; the sales plan falls back to the order number
      * @param cycleInherited cycle time comes from the latest entry for the same product on another order
      */
     public record Row(Long id, String orderNo, LocalDate orderDate, String customer, String customerItem,
