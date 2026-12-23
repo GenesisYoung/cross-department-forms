@@ -7,7 +7,7 @@ spring:
   datasource:
     url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:collab_dashboard_local}?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD:GenesisYoung@Mysql0904}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
@@ -57,9 +57,9 @@ collab:
   legacy-erp:
     # Read-only connection to the old ERP (SQL Server) for the PPW production ledger. Use a SELECT-only login.
     enabled: ${LEGACY_ERP_ENABLED:true}
-    url: ${LEGACY_ERP_URL:jdbc:sqlserver://172.16.1.35:1433;database=PILOT2026;encrypt=true;trustServerCertificate=true}
-    username: ${LEGACY_ERP_USER:SYSDBA}
-    password: ${LEGACY_ERP_PASSWORD:masterkey}
+    url: ${LEGACY_ERP_URL}
+    username: ${LEGACY_ERP_USER}
+    password: ${LEGACY_ERP_PASSWORD}
     # Orders older than this are ignored, even if the ERP never closed them.
     since-days: ${LEGACY_ERP_SINCE_DAYS:365}
     sync-interval: ${LEGACY_ERP_SYNC_INTERVAL:PT10M}
