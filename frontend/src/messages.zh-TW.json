@@ -397,5 +397,6 @@
   "Select all found": "全選尋找結果",
   "No orders match the filters": "沒有符合篩選條件的訂單",
   "Clear column filters ({0})": "清除欄篩選（{0}）",
+  "Filled with the ERP order-entry date. Type a value to replace it, or clear it to go back.": "取自 ERP 下單錄入日期。可輸入其他值取代，清空即可恢復。",
   "Taken from the order number. Type a value to replace it, or clear it to go back.": "取自訂單號。可輸入其他值取代，清空即可恢復。"
 }

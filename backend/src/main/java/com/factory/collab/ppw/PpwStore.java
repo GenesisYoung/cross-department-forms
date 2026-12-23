@@ -42,6 +42,8 @@ public class PpwStore {
             o.setDueDate(line.dueDate());
             o.setProducedQty(line.producedQty());
             o.setHasWorkOrder(line.hasWorkOrder());
+            o.setErpPackagingDocs(line.packagingEntered());
+            o.setErpBareLampBom(line.bareLampEntered());
             o.setActive(!line.productionFinished());
             orders.save(o);
         }

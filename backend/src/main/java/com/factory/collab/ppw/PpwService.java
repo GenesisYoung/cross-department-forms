@@ -110,6 +110,8 @@ public class PpwService {
             if (text != null) texts.put(field, text);
         }
         texts.computeIfAbsent(TextField.salesPlan, f -> salesPlan(o.getOrderNo()));
+        if (o.getErpPackagingDocs() != null) texts.putIfAbsent(TextField.packagingDocs, o.getErpPackagingDocs().toString());
+        if (o.getErpBareLampBom() != null) texts.putIfAbsent(TextField.bareLampBom, o.getErpBareLampBom().toString());
         return new Row(o.getId(), o.getOrderNo(), o.getOrderDate(), o.getCustomer(), o.getCustomerItem(),
                 o.getProductCode(), o.getDescription(), o.getSalesperson(), o.getQuantity(), o.getDueDate(),
                 o.getProducedQty(), o.isHasWorkOrder(), cycle, v.conversionFactor(), v.standardOutput(),

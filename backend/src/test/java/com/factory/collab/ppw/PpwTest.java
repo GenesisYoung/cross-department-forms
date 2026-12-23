@@ -45,7 +45,8 @@ class PpwTest {
 
     private static ErpLine line(String key, String product, String qty, String produced) {
         return new ErpLine(key, "A-1001", LocalDate.of(2026, 11, 6), "Customer A", null, product, "Lamp", "Sales A",
-                new BigDecimal(qty), LocalDate.of(2026, 12, 21), new BigDecimal(produced), true, 1);
+                new BigDecimal(qty), LocalDate.of(2026, 12, 21), new BigDecimal(produced), true, 1,
+                LocalDate.of(2026, 11, 20), LocalDate.of(2026, 11, 9));
     }
     private static AuthUser user(String department, Role role) {
         return new AuthUser(1L, "u", "Paula", 1L, department, department, role);
@@ -106,7 +107,7 @@ class PpwTest {
     }
     private static boolean line(String qty, String produced, boolean hasWorkOrder, int open) {
         return new ErpLine("k", "A-1001", null, null, null, "P1", null, null, new BigDecimal(qty), null,
-                new BigDecimal(produced), hasWorkOrder, open).productionFinished();
+                new BigDecimal(produced), hasWorkOrder, open, null, null).productionFinished();
     }
 
     @Test void aFailedOrEmptyReadKeepsTheLedger() {
@@ -168,6 +169,22 @@ class PpwTest {
         assertEquals("W50", service.ledger(pmc).rows().get(0).texts().get(TextField.salesPlan));
         service.editText(pmc, 1L, new TextEditRequest(TextField.salesPlan, ""));
         assertEquals("1001", service.ledger(pmc).rows().get(0).texts().get(TextField.salesPlan));
+    }
+
+    @Test void erpOrderEntryDatesShowUnlessTyped() {
+        when(reader.openOrderLines()).thenReturn(List.of(line("a", "P1", "100", "0")));
+        sync.sync();
+        AuthUser pmc = user("PMC", Role.MEMBER);
+        var texts = service.ledger(pmc).rows().get(0).texts();
+        assertEquals("2026-11-20", texts.get(TextField.packagingDocs));
+        assertEquals("2026-11-09", texts.get(TextField.bareLampBom));
+        assertFalse(texts.containsKey(TextField.packagingPurchase));
+        assertFalse(texts.containsKey(TextField.bareLampPurchase));
+        service.editText(pmc, 1L, new TextEditRequest(TextField.packagingDocs, "2026-12-01"));
+        sync.sync();
+        assertEquals("2026-12-01", service.ledger(pmc).rows().get(0).texts().get(TextField.packagingDocs));
+        service.editText(pmc, 1L, new TextEditRequest(TextField.packagingDocs, ""));
+        assertEquals("2026-11-20", service.ledger(pmc).rows().get(0).texts().get(TextField.packagingDocs));
     }
 
     @Test void theErpQueryOnlyReads() throws Exception {

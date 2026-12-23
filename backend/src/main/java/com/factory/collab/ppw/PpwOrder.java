@@ -35,6 +35,8 @@ public class PpwOrder {
     private BigDecimal producedQty = BigDecimal.ZERO;
     private boolean hasWorkOrder;
     private boolean active = true;
+    private LocalDate erpPackagingDocs;
+    private LocalDate erpBareLampBom;
 
     // Manual columns. Null means "use the calculated value".
     private BigDecimal cycleTime;

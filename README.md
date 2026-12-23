@@ -144,6 +144,10 @@ Formulas, used where nothing is typed in: conversion factor = cycle time / 13; s
 conversion factor; estimated hours = cycle time × order quantity / 3600 × 1.1. A new order uses the latest cycle time
 entered for the same product.
 
+The packaging docs and bare lamp BOM columns show when the purchase plan was entered in the ERP (`PLANORDER1.INDATETIME`)
+unless a value is typed in. The bare lamp plan has the order number itself (`26093-W31`); the packaging plan has `-A` in
+place of the week (`26093-A`). Plans that cover several orders under one number are not matched.
+
 A line counts as finished when the ordered quantity was received from production, or when something was received and
 none of its production orders is still running. The ERP links behind this were confirmed with `docs/ppw-erp-check.sql`
 (December 2026). `docs/ppw-erp-hidden-lines.sql` lists the lines that only the second rule hides.

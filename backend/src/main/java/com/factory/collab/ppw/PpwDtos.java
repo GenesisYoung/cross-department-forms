@@ -53,7 +53,8 @@ public final class PpwDtos {
 
     /**
      * @param manual         columns holding a value typed for this row; the others are calculated
-     * @param texts          the planning columns that are filled in; the sales plan falls back to the order number
+     * @param texts          the planning columns that are filled in; the sales plan falls back to the order number, and
+     *                       the packaging docs and bare lamp BOM to their ERP order-entry dates
      * @param cycleInherited cycle time comes from the latest entry for the same product on another order
      */
     public record Row(Long id, String orderNo, LocalDate orderDate, String customer, String customerItem,
@@ -71,7 +72,7 @@ public final class PpwDtos {
     public record ErpLine(String sourceKey, String orderNo, LocalDate orderDate, String customer, String customerItem,
                           String productCode, String description, String salesperson, BigDecimal quantity,
                           LocalDate dueDate, BigDecimal producedQty, boolean hasWorkOrder,
-                          int openWorkOrders) {
+                          int openWorkOrders, LocalDate packagingEntered, LocalDate bareLampEntered) {
         /**
          * Only production counts; packaging is not tracked. Finished means the ordered quantity was produced, or
          * something was produced and no production order is still running: a production order may be smaller than the
